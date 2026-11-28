@@ -7,8 +7,14 @@ import (
 	"strings"
 )
 
-type config struct{
-	commands map[string]cliCommand
+type pager struct {
+	Next     string
+	Previous *string
+}
+
+type config struct {
+	commands      map[string]cliCommand
+	locationPager pager
 }
 
 type cliCommand struct {
@@ -35,7 +41,7 @@ func startRepl(cfg *config) {
 				fmt.Println("Error:", err)
 			}
 			continue
-		}else{
+		} else {
 			fmt.Println("Unknown command.")
 			continue
 		}
